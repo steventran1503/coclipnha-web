@@ -42,10 +42,11 @@ const {
 // trỏ xong (T002) và đổi `site` là mọi thẻ tự đúng theo, không phải sửa tay.
 const diaChiTrang = new URL(Astro.url.pathname, Astro.site).href;
 
-// ẢNH CHIA SẺ: chưa có (Tài sản chờ cấp). Cần một tấm 1200×630 đặt vào
-// `public/anh/chia-se.jpg` rồi bỏ chú thích dòng dưới. Thà thiếu thẻ ảnh còn
-// hơn khai một đường dẫn ảnh không tồn tại — Facebook sẽ hiện ô vỡ.
-const ANH_CHIA_SE: string | null = null;
+// ẢNH CHIA SẺ chung 1200×630 (05/10/2026): `public/anh/chia-se.png`, nguồn dựng
+// ở `nguon-anh/chia-se.html` (font của web để dấu tiếng Việt ghép đúng).
+// ⛔ Đổi tên/xoá file ảnh thì phải đổi dòng dưới — thà đặt null còn hơn khai
+// một đường dẫn không tồn tại, Facebook sẽ hiện ô vỡ.
+const ANH_CHIA_SE: string | null = "chia-se.png";
 const anh = anhChiaSe
   ? anhChiaSe
   : ANH_CHIA_SE
