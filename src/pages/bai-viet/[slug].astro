@@ -20,6 +20,7 @@ import { duongDan } from "../../lib/duongDan";
 import { DE_TAI_BAI_VIET } from "../../lib/baiViet";
 import { kichThuocAnh } from "../../lib/kichThuocAnh";
 import YoutubeFacade from "../../components/YoutubeFacade.astro";
+import { phanMem, toChuc } from "../../lib/duLieuPhanMem";
 import * as VIDEO from "../../lib/video";
 
 export async function getStaticPaths() {
@@ -99,7 +100,7 @@ const maVideo = (ten: string): string | undefined => {
 
 const diaChi = new URL(Astro.url.pathname, Astro.site).href;
 const goc = new URL("/", Astro.site).href;
-const toChuc = { "@type": "Organization", name: "CoClipNha", url: goc };
+const nhaPhatHanh = toChuc(Astro.site);
 const jsonLd = bai
   ? [
       {
@@ -118,15 +119,13 @@ const jsonLd = bai
           image: new URL(duongDan(anhChiaSe.duong), Astro.site).href,
         }),
         url: diaChi,
-        author: { ...toChuc, name: "Đội ngũ CoClipNha" },
-        publisher: toChuc,
-        about: {
-          "@type": "SoftwareApplication",
-          name: "CoClipNha",
-          operatingSystem: "Windows 10, Windows 11",
-          applicationCategory: "BusinessApplication",
-          offers: { "@type": "Offer", price: "0", priceCurrency: "VND" },
+        author: {
+          "@type": "Organization",
+          name: "Đội ngũ CoClipNha",
+          url: goc,
         },
+        publisher: nhaPhatHanh,
+        about: phanMem(Astro.site),
         ...(bai.data.nguon.length > 0 && {
           citation: bai.data.nguon.map((n) => ({
             "@type": "CreativeWork",
@@ -164,6 +163,9 @@ const jsonLd = bai
       },
     ]
   : null;
+// <title> của bài KHÔNG gắn đuôi " — CoClipNha" (27/12/2026): tít bài đã 56–69
+// ký tự, thêm đuôi là Google cắt cụt. Tên web Google lấy từ og:site_name và
+// khối WebSite ở trang chủ.
 // Chặn chuỗi "</script>" lọt vào khối JSON-LD.
 const jsonLdChu = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
 ---
@@ -171,7 +173,7 @@ const jsonLdChu = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
 {
   bai ? (
     <BaseLayout
-      tieuDe={`${bai.data.tit} — CoClipNha`}
+      tieuDe={bai.data.tit}
       moTaMeta={bai.data.mo_ta}
       loaiOg="article"
       anhChiaSe={anhChiaSe}

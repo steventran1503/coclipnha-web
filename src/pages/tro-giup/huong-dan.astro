@@ -87,14 +87,20 @@ const BUOC: { bang: "ready" | "rec" | "saved"; maDon?: string }[] = [
     </p>
   </aside>
 
-  <p class="doan">{vd01.data.dien_giai}</p>
-  <YoutubeFacade
-    tieuDeVideo={vd01.data.cau_chot}
-    videoId={VIDEO_HUONG_DAN}
-    chuCho="Video hướng dẫn đầy đủ đang được quay — sẽ nhúng tại đây."
-    chuDuoi={CHU_DUOI_VD01}
-    anhNen={ANH_POSTER_APP}
-  />
+  {
+    /* Đoạn VD-01 mô tả chính video này — chưa có video thì ẩn cả hai. */
+    VIDEO_HUONG_DAN && (
+      <>
+        <p class="doan">{vd01.data.dien_giai}</p>
+        <YoutubeFacade
+          tieuDeVideo={vd01.data.cau_chot}
+          videoId={VIDEO_HUONG_DAN}
+          chuDuoi={CHU_DUOI_VD01}
+          anhNen={ANH_POSTER_APP}
+        />
+      </>
+    )
+  }
 
   <div class="cac-buoc">
     {
@@ -156,7 +162,6 @@ const BUOC: { bang: "ready" | "rec" | "saved"; maDon?: string }[] = [
     <YoutubeFacade
       tieuDeVideo={gp02.data.cau_chot}
       videoId={VIDEO_TIM_LAI}
-      chuCho="Video chỉ từng thao tác tìm lại video lúc khách khiếu nại đang được quay — sẽ nhúng tại đây."
     />
   </section>
 

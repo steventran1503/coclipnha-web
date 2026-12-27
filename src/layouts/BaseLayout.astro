@@ -8,6 +8,13 @@ interface Props {
   tieuDe: string;
   moTaMeta: string;
   /**
+   * Tít + mô tả RIÊNG cho thẻ chia sẻ Facebook/Zalo. Bỏ trống thì dùng luôn
+   * tieuDe/moTaMeta. Trang chủ cần tách: Google cần tít nói rõ "phần mềm gì",
+   * còn dán link lên nhóm Facebook thì câu khẩu hiệu mới làm người ta dừng lại.
+   */
+  tieuDeChiaSe?: string;
+  moTaChiaSe?: string;
+  /**
    * Trang khung chờ (bài viết chưa soạn xong) đặt cờ này = true: gắn thẻ
    * noindex để Google không xếp hạng một trang gần như trống. Trang trống bị
    * index sẽ kéo tụt đánh giá chất lượng của CẢ site, không chỉ riêng nó.
@@ -28,6 +35,8 @@ interface Props {
 const {
   tieuDe,
   moTaMeta,
+  tieuDeChiaSe = tieuDe,
+  moTaChiaSe = moTaMeta,
   khongIndex = false,
   loaiOg = "website",
   anhChiaSe,
@@ -50,8 +59,14 @@ const ANH_CHIA_SE: string | null = "chia-se.png";
 const anh = anhChiaSe
   ? anhChiaSe
   : ANH_CHIA_SE
-    ? { duong: `anh/${ANH_CHIA_SE}`, rong: 1200, cao: 630, alt: tieuDe }
+    ? { duong: `anh/${ANH_CHIA_SE}`, rong: 1200, cao: 630, alt: tieuDeChiaSe }
     : null;
+
+const FONT_NAP_TRUOC = [
+  "be-vietnam-pro-400-normal",
+  "be-vietnam-pro-700-normal",
+  "bricolage-grotesque-700-normal",
+].flatMap((kieu) => [`${kieu}-vietnamese`, `${kieu}-latin`]);
 
 // Cloudflare Web Analytics (không cookie) — token thật lấy từ dashboard
 // Cloudflare khi chủ dự án tạo site đo lường, đặt vào biến môi trường
@@ -72,8 +87,8 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
     <meta property="og:type" content={loaiOg} />
     <meta property="og:site_name" content="CoClipNha" />
     <meta property="og:locale" content="vi_VN" />
-    <meta property="og:title" content={tieuDe} />
-    <meta property="og:description" content={moTaMeta} />
+    <meta property="og:title" content={tieuDeChiaSe} />
+    <meta property="og:description" content={moTaChiaSe} />
     <meta property="og:url" content={diaChiTrang} />
     {
       anh && (
@@ -92,33 +107,25 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
       name="twitter:card"
       content={anh ? "summary_large_image" : "summary"}
     />
-    {/* Nạp trước 3 file font THẬT SỰ dùng ở màn hình đầu (chữ thân bài
-        thường + đậm, và font tiêu đề) — bản vietnamese vì trang toàn tiếng
-        Việt. Không có mấy dòng này thì trình duyệt vẽ bằng font hệ thống rồi
-        mới đổi sang font riêng, chữ nhảy một nhịp: đo được CLS 0,25 và điểm
-        hiệu năng tụt còn 87 (Lighthouse 28/07). Đừng bỏ. Chỉ nạp trước 3 file
-        — nạp trước cả 8 file lại giành băng thông của chính trang. */}
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      crossorigin
-      href={duongDan("fonts/be-vietnam-pro-400-normal-vietnamese.woff2")}
-    />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      crossorigin
-      href={duongDan("fonts/be-vietnam-pro-700-normal-vietnamese.woff2")}
-    />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      crossorigin
-      href={duongDan("fonts/bricolage-grotesque-700-normal-vietnamese.woff2")}
-    />
+    {/* Nạp trước 3 kiểu font THẬT SỰ dùng ở màn hình đầu (chữ thân bài thường
+        + đậm, và font tiêu đề). Không có mấy dòng này thì trình duyệt vẽ bằng
+        font hệ thống rồi mới đổi sang font riêng, chữ nhảy một nhịp: đo được
+        CLS 0,25 và điểm hiệu năng tụt còn 87 (Lighthouse 28/07). Đừng bỏ.
+        Mỗi kiểu là HAI file: `vietnamese` chỉ chứa chữ có dấu, còn a–z và số
+        nằm ở `latin`. Trước 27/12/2026 chỉ nạp trước bản vietnamese nên phần
+        a–z tới muộn, trang vẫn nhảy. JetBrains Mono (nhãn nhỏ) cố ý không nạp
+        trước để khỏi giành băng thông của chính trang. */}
+    {
+      FONT_NAP_TRUOC.map((ten) => (
+        <link
+          rel="preload"
+          as="font"
+          type="font/woff2"
+          crossorigin
+          href={duongDan(`fonts/${ten}.woff2`)}
+        />
+      ))
+    }
     <link rel="stylesheet" href={duongDan("fonts/fonts.css")} />
     <link rel="icon" type="image/svg+xml" href={duongDan("favicon.svg")} />
     <link rel="icon" href={duongDan("favicon.ico")} />

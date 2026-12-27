@@ -1,7 +1,7 @@
 /**
  * Mã video YouTube của web. Ba mã đầu là Tài sản chờ chủ dự án cấp
  * (tests/tai-san-cho-cap.md mục 8a / 8b / 8c); chưa có mã thì mặt tiền giả
- * hiện trạng thái "đang chờ" có nghĩa, không để khung vỡ (FR-021).
+ * và cả khối quanh nó tự ẨN, điền mã là tự hiện lại (FR-021, 27/12/2026).
  *
  * ĐỂ MỘT CHỖ vì cùng một video hiện ở NHIỀU trang. Trước đây mỗi trang tự khai
  * một hằng số riêng, hậu quả: trang Hướng dẫn gọi mặt tiền mà KHÔNG hề truyền
@@ -32,7 +32,7 @@ export const VIDEO_CAI_DAT: string | undefined = "BrhCx9mKIas";
 /**
  * Câu đặt DƯỚI khung video VD-01 ("Xem một ca đóng gói thật") — hiện ở trang
  * chủ, trang Tải về và trang Hướng dẫn. Chỉ hiện khi ĐÃ có mã video; chưa có
- * thì ô video nói "đang được quay", không mời bấm.
+ * thì cả khối video ẩn, không mời bấm.
  * Khai một chỗ cho cả 3 trang, đừng chép lại vào từng trang.
  */
 export const CHU_DUOI_VD01 = "Bấm play để xem phiên gói hàng thật";
@@ -42,9 +42,8 @@ export const CHU_DUOI_VD01 = "Bấm play để xem phiên gói hàng thật";
  * 24/08/2026), ĐÃ làm mờ tên / số điện thoại / địa chỉ khách trên tem vận đơn.
  * ⛔ Đừng thay bằng ảnh chưa che — bản gốc còn thông tin khách hàng thật.
  *
- * Dùng ở hai chỗ: mặc định cho ô video ĐANG CHỜ (mọi khung), và làm ảnh đại
- * diện cho video VD-01 khi đã có mã — lúc đó web không phải gọi ra
- * `i.ytimg.com` nữa, ảnh cũng nét hơn (ảnh YouTube chỉ 480×360 cho khung 16:9).
+ * Làm ảnh đại diện cho video VD-01 khi đã có mã — web không phải gọi ra
+ * `i.ytimg.com`, ảnh cũng nét hơn (ảnh YouTube chỉ 480×360 cho khung 16:9).
  */
 export const ANH_POSTER_APP = "anh/phan-mem-goi-hang-ma-qr-coclipnha.webp";
 
@@ -60,17 +59,15 @@ export const ANH_APP_DANG_GHI_2X =
   "anh/phan-mem-quay-video-ma-qr-van-don-coclipnha-1671.webp";
 
 /**
- * Hai câu cho khối ảnh app ĐẦU TRANG CHỦ, đặt ngay DƯỚI khung ảnh — cùng kiểu
+ * Câu cho khối ảnh app ĐẦU TRANG CHỦ, đặt ngay DƯỚI khung ảnh — cùng kiểu
  * với câu dưới ô video VD-01 cuối trang (chủ dự án yêu cầu 24/08/2026: "có
  * logo play và dưới logo có dòng chữ như phần ở cuối trang").
  *
- * `CHU_DUOI_QUET_THU` chỉ hiện khi ĐÃ có `VIDEO_DEMO`; chưa có thì hiện
- * `CHU_CHO_QUET_THU` và nút play để XÁM, không bấm được (FR-021 — chưa có
- * video thì đừng mời bấm). Điền `VIDEO_DEMO` là nút tự đỏ + câu tự đổi.
+ * Chỉ hiện khi ĐÃ có `VIDEO_DEMO`; chưa có thì chỉ còn tấm ảnh, không nút
+ * play, không câu "sắp có" (FR-021 — chưa có video thì đừng mời bấm).
  *
  * ⚠️ Nếu sau này trỏ `VIDEO_DEMO` sang một video KHÁC nội dung (ví dụ video
  * hướng dẫn cài đặt) thì phải sửa câu dưới đây cho khớp — người xem bấm vào mà
  * thấy nội dung khác câu mời là mất tin ngay.
  */
 export const CHU_DUOI_QUET_THU = "Bấm play để xem app chạy thật";
-export const CHU_CHO_QUET_THU = "Video app chạy thật — sắp có";

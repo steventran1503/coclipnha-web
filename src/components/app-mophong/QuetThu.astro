@@ -31,15 +31,14 @@ import {
   ANH_APP_DANG_GHI,
   ANH_APP_DANG_GHI_2X,
   CHU_DUOI_QUET_THU,
-  CHU_CHO_QUET_THU,
 } from "../../lib/video";
 
 interface Props {
   /**
    * Mã video YouTube demo ngắn. Tài sản chờ chủ dự án cấp
-   * (`tests/tai-san-cho-cap.md` mục 8a) — CHƯA có mã thì KHÔNG hiện nút play
-   * (FR-021: không mời bấm vào chỗ chưa có gì); câu "video sắp có" nói ở dòng
-   * chú thích dưới ảnh. Có mã là nút play đỏ tự hiện giữa ảnh.
+   * (`tests/tai-san-cho-cap.md` mục 8a) — CHƯA có mã thì chỉ hiện ảnh app,
+   * không nút play, không câu "sắp có" (FR-021; 27/12/2026 bỏ nút xám). Có mã
+   * là nút play đỏ + câu mời bấm tự hiện.
    */
   videoId?: string;
 }
@@ -69,7 +68,7 @@ const ANH_2X = duongDan(ANH_APP_DANG_GHI_2X);
       decoding="async"
     />
     {
-      videoId ? (
+      videoId && (
         /* Mặt tiền giả (FR-009): KHÔNG nạp iframe cho tới khi người xem bấm.
            Không JS thì thẻ <a> vẫn mở thẳng video trên YouTube — ngõ ra thật,
            không phải nút chết. */
@@ -82,25 +81,12 @@ const ANH_2X = duongDan(ANH_APP_DANG_GHI_2X);
         >
           <span aria-hidden="true">▶</span>
         </a>
-      ) : (
-        /* Chưa có video: vẫn hiện logo play cho người xem hiểu đây là chỗ sẽ
-           có video, nhưng ĐỂ XÁM và KHÔNG bấm được (FR-021) — giống hệt ô
-           video VD-01 cuối trang. Điền VIDEO_DEMO là nhánh trên tự chạy. */
-        <span
-          class="nut-play-anh nut-play-anh--tat"
-          role="status"
-          aria-label={CHU_CHO_QUET_THU}
-        >
-          <span aria-hidden="true">▶</span>
-        </span>
       )
     }
   </div>
 
   {/* Dòng chữ ngay DƯỚI khung — cùng kiểu với câu dưới ô video VD-01. */}
-  <p class="chu-duoi-khung-anh">
-    {videoId ? CHU_DUOI_QUET_THU : CHU_CHO_QUET_THU}
-  </p>
+  {videoId && <p class="chu-duoi-khung-anh">{CHU_DUOI_QUET_THU}</p>}
 </div>
 
 <style>
@@ -141,15 +127,6 @@ const ANH_2X = duongDan(ANH_APP_DANG_GHI_2X);
     font-size: 1.4rem;
     text-decoration: none;
     box-shadow: 0 0 0 6px rgba(8, 11, 16, 0.45);
-  }
-
-  /* Nút play lúc CHƯA có video: xám, không bấm được. Vòng tối dày hơn nút đỏ
-     vì nền là ảnh SÁNG (khối này cố ý không phủ tối — xem chú thích đầu file). */
-  .nut-play-anh--tat {
-    background: var(--vien);
-    color: var(--chu-mo);
-    box-shadow: 0 0 0 6px rgba(8, 11, 16, 0.55);
-    cursor: default;
   }
 
   .chu-duoi-khung-anh {

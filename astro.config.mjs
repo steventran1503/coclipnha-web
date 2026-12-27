@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 
 import { DE_TAI_BAI_VIET } from "./src/lib/baiViet.ts";
+import khoNoiDung from "./src/content/kho-thong-diep/kho-noi-dung.json" with { type: "json" };
 
 // Bài viết chưa soạn xong KHÔNG được vào sitemap: gửi Google 7 trang gần như
 // trống thì Google đánh giá thấp chất lượng của cả site, không riêng 7 trang
@@ -14,6 +15,14 @@ import { DE_TAI_BAI_VIET } from "./src/lib/baiViet.ts";
 // phải nhớ sửa thêm chỗ nào.
 const DUONG_BAI_CHUA_XONG = DE_TAI_BAI_VIET.filter((t) => !t.daXong).map(
   (t) => `/bai-viet/${t.slug}/`,
+);
+
+// Ngày cập nhật bài viết (nhãn "Ngày sửa" trong kho thông điệp) đưa vào sitemap
+// để Google biết bài nào mới sửa mà ghé lại. CHỈ khai cho bài viết: trang khác
+// không có ngày sửa thật, mà lấy ngày build điền vào thì mọi trang lúc nào cũng
+// "vừa sửa" — Google thấy sai vài lần là bỏ qua luôn cả cột này.
+const NGAY_SUA_BAI = new Map(
+  khoNoiDung.bai_viet.map((b) => [`/bai-viet/${b.slug}/`, b.ngay_sua]),
 );
 
 // Tên miền thật coclipnha.com (T002, đổi 29/07/2026). Không còn `base` vì web
@@ -32,6 +41,10 @@ export default defineConfig({
     sitemap({
       filter: (trang) =>
         !DUONG_BAI_CHUA_XONG.some((duong) => trang.endsWith(duong)),
+      serialize: (muc) => {
+        const ngay = NGAY_SUA_BAI.get(new URL(muc.url).pathname);
+        return ngay ? { ...muc, lastmod: ngay } : muc;
+      },
     }),
   ],
   vite: {

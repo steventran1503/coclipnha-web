@@ -15,6 +15,7 @@ import YoutubeFacade from "../components/YoutubeFacade.astro";
 import NguoiDungDauTien from "../components/NguoiDungDauTien.astro";
 import { layKhoi } from "../lib/khoiNoiDung";
 import { duongDan } from "../lib/duongDan";
+import { phanMem, toChuc } from "../lib/duLieuPhanMem";
 import { dongDonDep, sinhTenFile, bangMau } from "../lib/nguonSuThat";
 // Mã video để MỘT chỗ cho mọi trang — xem chú thích trong src/lib/video.ts.
 import {
@@ -118,14 +119,14 @@ const FILE_NHAN_VE = sinhTenFile(MA_DON_1, "2026-07-18_16-45-02");
 // Dữ liệu có cấu trúc cho trang chủ (29/09/2026): Organization + WebSite —
 // cho Google và trợ lý AI biết "CoClipNha" là một tổ chức có web này và các
 // kênh YouTube/Facebook/TikTok kia là CÙNG một chủ (sameAs), để gom đúng về
-// một thực thể khi người ta hỏi tên. SoftwareApplication nằm ở trang Tải về.
+// một thực thể khi người ta hỏi tên.
+// 27/12/2026: thêm SoftwareApplication — trang chủ là trang mạnh nhất mà chưa
+// hề khai mình là PHẦN MỀM. Khối dùng chung với trang Tải về và bài viết.
 const goc = new URL("/", Astro.site).href;
 const jsonLdTrangChu = JSON.stringify([
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "CoClipNha",
-    url: goc,
+    ...toChuc(Astro.site),
     description: titD.data.dien_giai,
     sameAs: [LINK_YOUTUBE, LINK_FACEBOOK, LINK_TIKTOK].filter(Boolean),
   },
@@ -135,13 +136,25 @@ const jsonLdTrangChu = JSON.stringify([
     name: "CoClipNha",
     url: goc,
     inLanguage: "vi-VN",
+    publisher: { "@id": `${goc}#to-chuc` },
   },
+  { "@context": "https://schema.org", ...phanMem(Astro.site) },
 ]).replace(/</g, "\\u003c");
+
+// Tít + mô tả hiện trên GOOGLE (27/12/2026): nói thẳng đây là phần mềm gì, có
+// cả "đóng hàng" lẫn "đóng gói" vì người tìm gõ cả hai. Khẩu hiệu TIT-D vẫn
+// nguyên ở tít lớn trên trang và ở thẻ chia sẻ Facebook/Zalo.
+const TIT_GOOGLE =
+  "Phần mềm quay video đóng hàng, đóng gói miễn phí | CoClipNha";
+const MO_TA_GOOGLE =
+  "Đưa mã vận đơn qua webcam là máy tự quay, video đặt tên theo mã đơn, in sẵn giờ để làm bằng chứng khiếu nại. Miễn phí cho Windows.";
 ---
 
 <BaseLayout
-  tieuDe={`CoClipNha — ${titD.data.cau_chot}`}
-  moTaMeta={titD.data.dien_giai}
+  tieuDe={TIT_GOOGLE}
+  moTaMeta={MO_TA_GOOGLE}
+  tieuDeChiaSe={`CoClipNha — ${titD.data.cau_chot}`}
+  moTaChiaSe={titD.data.dien_giai}
 >
   <script
     slot="head"
@@ -184,7 +197,15 @@ const jsonLdTrangChu = JSON.stringify([
       <a class="nut nut--chinh" href={duongDan("tai-ve/")}
         >{kg01.data.nut ?? kg01.data.cau_chot}</a
       >
-      <a class="nut nut--vien" href="#video-that">Xem app chạy thật</a>
+      {
+        /* Chưa có video thì đừng mời xem (FR-021). Điền VIDEO_HUONG_DAN là nút
+          này và cả khối VD-01 cuối trang cùng tự hiện lại. */
+        VIDEO_HUONG_DAN && (
+          <a class="nut nut--vien" href="#video-that">
+            Xem app chạy thật
+          </a>
+        )
+      }
     </p>
 
     {
@@ -492,17 +513,23 @@ const jsonLdTrangChu = JSON.stringify([
   </section>
 
   {/* ============ VD-01 ============ */}
-  <section class="khoi khoi--hep" id="video-that" data-bang="nen">
-    <span class="nhan-log">nói thì hay — thật không?</span>
-    <h2>{vd01.data.cau_chot}</h2>
-    <p class="mo-dau" style="margin-bottom:1.6rem;">{vd01.data.dien_giai}</p>
-    <YoutubeFacade
-      tieuDeVideo={vd01.data.cau_chot}
-      videoId={VIDEO_HUONG_DAN}
-      chuDuoi={CHU_DUOI_VD01}
-      anhNen={ANH_POSTER_APP}
-    />
-  </section>
+  {
+    VIDEO_HUONG_DAN && (
+      <section class="khoi khoi--hep" id="video-that" data-bang="nen">
+        <span class="nhan-log">nói thì hay — thật không?</span>
+        <h2>{vd01.data.cau_chot}</h2>
+        <p class="mo-dau" style="margin-bottom:1.6rem;">
+          {vd01.data.dien_giai}
+        </p>
+        <YoutubeFacade
+          tieuDeVideo={vd01.data.cau_chot}
+          videoId={VIDEO_HUONG_DAN}
+          chuDuoi={CHU_DUOI_VD01}
+          anhNen={ANH_POSTER_APP}
+        />
+      </section>
+    )
+  }
 
   {/* ============ KG-01 ============ */}
   <section
