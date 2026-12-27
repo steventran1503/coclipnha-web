@@ -5,6 +5,7 @@
 // tay lần hai — thêm/sửa một câu hỏi trong kho thông điệp là cả trang lẫn dữ
 // liệu cho Google cùng đổi, không bao giờ lệch nhau.
 import TrangTroGiup from "../../layouts/TrangTroGiup.astro";
+import DocThem from "../../components/DocThem.astro";
 import VanBan from "../../components/VanBan.astro";
 import { getCollection } from "astro:content";
 
@@ -12,6 +13,13 @@ import { getCollection } from "astro:content";
 const hoiDap = (await getCollection("kho-thong-diep"))
   .filter((k) => k.data.nhom === "PB")
   .sort((a, b) => a.data.ma.localeCompare(b.data.ma));
+
+// Câu hỏi nào có bài viết nói kỹ hơn thì dẫn sang. Mã khối → slug bài.
+const BAI_DOC_THEM: Record<string, string> = {
+  "PB-01": "mien-phi-va-ung-ho",
+  "PB-05": "khong-ton-o-cung",
+  "PB-06": "huong-dan-3-buoc",
+};
 
 // Bỏ đánh dấu **in đậm** khi đưa vào JSON-LD: dữ liệu có cấu trúc cần chữ
 // thuần, dấu sao lọt vào là bẩn kết quả tìm kiếm.
@@ -45,6 +53,9 @@ const jsonLd = {
         <summary>{k.data.cau_chot}</summary>
         <div class="dap">
           <VanBan text={k.data.dien_giai} />
+          {BAI_DOC_THEM[k.data.ma] && (
+            <DocThem slug={BAI_DOC_THEM[k.data.ma]} />
+          )}
         </div>
       </details>
     ))

@@ -12,6 +12,7 @@ import Watermark from "../components/app-mophong/Watermark.astro";
 import DongNhatKy from "../components/app-mophong/DongNhatKy.astro";
 import QuetThu from "../components/app-mophong/QuetThu.astro";
 import YoutubeFacade from "../components/YoutubeFacade.astro";
+import DocThem from "../components/DocThem.astro";
 import NguoiDungDauTien from "../components/NguoiDungDauTien.astro";
 import { layKhoi } from "../lib/khoiNoiDung";
 import { duongDan } from "../lib/duongDan";
@@ -164,113 +165,118 @@ const MO_TA_GOOGLE =
   />
   <BangTrangThai trangThai="ready" variant="trang" id="bang-trang" />
 
-  {/* ============ HERO (TIT-D) ============ */}
-  <header
-    class="khoi"
-    id="canh-hero"
-    data-bang="nen"
-    style="padding-top:2.4rem;"
-  >
-    <span class="nhan-log">{nhanHero}</span>
-    <h1 class="tit-hero">
+  <main>
+    {/* ============ HERO (TIT-D) ============ */}
+    <header
+      class="khoi"
+      id="canh-hero"
+      data-bang="nen"
+      style="padding-top:2.4rem;"
+    >
+      <span class="nhan-log">{nhanHero}</span>
+      <h1 class="tit-hero">
+        {
+          titD.data.cau_chot.split(". ").map((cau, i) => (
+            <span class={i === 0 ? "" : "diem-teal"}>
+              {i === 0 ? cau + "." : cau}
+              <br />
+            </span>
+          ))
+        }
+      </h1>
+      <p class="mo-dau" style="margin:1.2rem 0 1.3rem;">
+        {titD.data.dien_giai}
+      </p>
+
       {
-        titD.data.cau_chot.split(". ").map((cau, i) => (
-          <span class={i === 0 ? "" : "diem-teal"}>
-            {i === 0 ? cau + "." : cau}
-            <br />
-          </span>
-        ))
+        /* Dòng 3 nhịp (FR-022): tóm cả quy trình trong một hơi, ngay dưới tít */
       }
-    </h1>
-    <p class="mo-dau" style="margin:1.2rem 0 1.3rem;">{titD.data.dien_giai}</p>
+      <p class="ba-nhip may">
+        <span>📦 quét mã vận đơn</span><span class="mui-ten" aria-hidden="true"
+          >→</span
+        ><span>🔴 máy tự quay</span><span class="mui-ten" aria-hidden="true"
+          >→</span
+        ><span>🎞 video mang tên mã đơn</span>
+      </p>
 
-    {/* Dòng 3 nhịp (FR-022): tóm cả quy trình trong một hơi, ngay dưới tít */}
-    <p class="ba-nhip may">
-      <span>📦 quét mã vận đơn</span><span class="mui-ten" aria-hidden="true"
-        >→</span
-      ><span>🔴 máy tự quay</span><span class="mui-ten" aria-hidden="true"
-        >→</span
-      ><span>🎞 video mang tên mã đơn</span>
-    </p>
-
-    <p style="display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2.4rem;">
-      <a class="nut nut--chinh" href={duongDan("tai-ve/")}
-        >{kg01.data.nut ?? kg01.data.cau_chot}</a
-      >
-      {
-        /* Chưa có video thì đừng mời xem (FR-021). Điền VIDEO_HUONG_DAN là nút
+      <p style="display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2.4rem;">
+        <a class="nut nut--chinh" href={duongDan("tai-ve/")}
+          >{kg01.data.nut ?? kg01.data.cau_chot}</a
+        >
+        {
+          /* Chưa có video thì đừng mời xem (FR-021). Điền VIDEO_HUONG_DAN là nút
           này và cả khối VD-01 cuối trang cùng tự hiện lại. */
-        VIDEO_HUONG_DAN && (
-          <a class="nut nut--vien" href="#video-that">
-            Xem app chạy thật
-          </a>
-        )
-      }
-    </p>
+          VIDEO_HUONG_DAN && (
+            <a class="nut nut--vien" href="#video-that">
+              Xem app chạy thật
+            </a>
+          )
+        }
+      </p>
 
-    {
-      /* SM-02 — lời cam kết miễn phí, đặt NGAY DƯỚI nút Tải về (chủ dự án chốt
+      {
+        /* SM-02 — lời cam kết miễn phí, đặt NGAY DƯỚI nút Tải về (chủ dự án chốt
         19/08/2026): chỗ shop nghi "tải xong có đòi tiền không" chính là lúc
         mắt chạm nút. Đặt trên nút là trả lời câu chưa ai hỏi, lại đẩy nút và
         khung Quét thử khỏi màn hình đầu trên điện thoại. */
-    }
-    <div class="the-app the-app--teal cam-ket">
-      <p class="cau-cam-ket">{sm02.data.dien_giai}</p>
-      {kyTenSm02 && <p class="ky-ten">{kyTenSm02}</p>}
-    </div>
+      }
+      <div class="the-app the-app--teal cam-ket">
+        <p class="cau-cam-ket">{sm02.data.dien_giai}</p>
+        {kyTenSm02 && <p class="ky-ten">{kyTenSm02}</p>}
+      </div>
 
-    <QuetThu videoId={VIDEO_DEMO} />
-    {
-      /* 24/08/2026 — chủ dự án cho bỏ đoạn chú thích nhỏ từng nằm ở đây ("Ảnh
+      <QuetThu videoId={VIDEO_DEMO} />
+      {
+        /* 24/08/2026 — chủ dự án cho bỏ đoạn chú thích nhỏ từng nằm ở đây ("Ảnh
         chụp màn hình thật..." + link "Xem ảnh to"): không cần thiết. Khối ảnh
         nay tự nói đủ — ảnh + nút play + một dòng chữ dưới khung (dòng đó
         thuộc QuetThu.astro, Đừng nhầm là đoạn đã bỏ).
         ⛔ Vẫn giữ nguyên luật: KHÔNG đặt chữ đè lên tấm ảnh — xem chú thích
         đầu file QuetThu.astro. */
-    }
-  </header>
+      }
+    </header>
 
-  {/* ============ ND-02: NỖI ĐAU ============ */}
-  <section class="khoi khoi--hep khoi--noi-full khoi--do" data-bang="nen">
-    <span class="nhan-log" style="color:var(--do);"
-      >chuyện xảy ra khi chưa có gì làm chứng</span
-    >
-    <h2>{nd02.data.cau_chot}</h2>
-    <p class="mo-dau">{nd02Tach.moDau}</p>
-    {
-      nd02Tach.the.length > 0 && (
-        <div class="luoi" style="margin-top:1.6rem;">
-          {nd02Tach.the.map((t) => (
-            <div class="the-app the-app--do hien">
-              <div class="tieu-de-the">{t.tieuDe}</div>
-              <p style="font-size:.95rem;color:var(--chu-diu);">{t.than}</p>
-            </div>
-          ))}
-        </div>
-      )
-    }
-    {
-      nd02Tach.ket && (
-        <p style="margin-top:1.6rem;color:var(--chu-diu);">{nd02Tach.ket}</p>
-      )
-    }
-  </section>
+    {/* ============ ND-02: NỖI ĐAU ============ */}
+    <section class="khoi khoi--hep khoi--noi-full khoi--do" data-bang="nen">
+      <span class="nhan-log" style="color:var(--do);"
+        >chuyện xảy ra khi chưa có gì làm chứng</span
+      >
+      <h2>{nd02.data.cau_chot}</h2>
+      <p class="mo-dau">{nd02Tach.moDau}</p>
+      {
+        nd02Tach.the.length > 0 && (
+          <div class="luoi" style="margin-top:1.6rem;">
+            {nd02Tach.the.map((t) => (
+              <div class="the-app the-app--do hien">
+                <div class="tieu-de-the">{t.tieuDe}</div>
+                <p style="font-size:.95rem;color:var(--chu-diu);">{t.than}</p>
+              </div>
+            ))}
+          </div>
+        )
+      }
+      {
+        nd02Tach.ket && (
+          <p style="margin-top:1.6rem;color:var(--chu-diu);">{nd02Tach.ket}</p>
+        )
+      }
+    </section>
 
-  {/* ============ GP-04: HÀNG HOÀN ============ */}
-  <section class="khoi" data-bang="rec" data-ma={MA_DON_1}>
-    {
-      /* Nhãn này TRƯỚC ĐÂY viết "chưa đối thủ nào có" — bỏ đi (rà soát 28/07,
+    {/* ============ GP-04: HÀNG HOÀN ============ */}
+    <section class="khoi" data-bang="rec" data-ma={MA_DON_1}>
+      {
+        /* Nhãn này TRƯỚC ĐÂY viết "chưa đối thủ nào có" — bỏ đi (rà soát 28/07,
          D2): vừa là câu so sánh đối thủ mà FR-023 đã cấm, vừa là khẳng định
          không ai kiểm chứng được. */
-    }
-    <span class="nhan-log">khác biệt lớn nhất</span>
-    <h2>{gp04.data.cau_chot}</h2>
-    <p class="mo-dau" style="margin-bottom:1.6rem;">{gp04.data.dien_giai}</p>
-    <div class="hai-canh hien">
-      <div class="canh">
-        <span class="nhan-canh">LÚC GỬI ĐI</span>
-        {
-          /* Vật thể trong hai khung phải NHÌN THẤY được là khác nhau, nếu không
+      }
+      <span class="nhan-log">khác biệt lớn nhất</span>
+      <h2>{gp04.data.cau_chot}</h2>
+      <p class="mo-dau" style="margin-bottom:1.6rem;">{gp04.data.dien_giai}</p>
+      <div class="hai-canh hien">
+        <div class="canh">
+          <span class="nhan-canh">LÚC GỬI ĐI</span>
+          {
+            /* Vật thể trong hai khung phải NHÌN THẤY được là khác nhau, nếu không
              câu "đặt cạnh nhau là thấy ngay bên trong đã đổi hay chưa" thành
              câu nói suông (T060). Hai ảnh dựng lại trên CÙNG một bàn gói, cùng
              góc máy, chỉ khác món bên trong: hàng còn nguyên seal ↔ quần cũ
@@ -278,324 +284,344 @@ const MO_TA_GOOGLE =
              Chữ mã đơn + giờ KHÔNG nằm trong ảnh — component Watermark ngay
              dưới vẽ đè bằng chữ thật: nét ở mọi cỡ màn hình, trình đọc màn
              hình đọc được, và sửa mã/giờ không phải sửa ảnh. */
+          }
+          <img
+            class="anh-canh"
+            src={duongDan("anh/hang-luc-gui-di.webp")}
+            alt="Bàn gói hàng nhìn từ camera: món hàng còn nguyên seal đặt trong thùng carton mới."
+            width="1024"
+            height="640"
+            loading="lazy"
+            decoding="async"
+          />
+          <Watermark maDon={MA_DON_1} gio="2026-07-10 09:12:30" />
+        </div>
+        <div class="canh canh--sau">
+          <span class="nhan-canh">LÚC NHẬN VỀ</span>
+          <img
+            class="anh-canh"
+            src={duongDan("anh/hang-luc-nhan-ve.webp")}
+            alt="Cùng bàn gói đó: thùng hàng hoàn đã bị rạch băng keo, bên trong là chiếc quần cũ."
+            width="1024"
+            height="640"
+            loading="lazy"
+            decoding="async"
+          />
+          <Watermark maDon={MA_DON_1} gio="2026-07-18 16:45:02" />
+        </div>
+      </div>
+      <p
+        class="chu-mo"
+        style="font-size:.85rem;margin-top:.8rem;max-width:34em;"
+      >
+        ▲ Ảnh dựng lại để minh hoạ, không phải video của shop. Cùng một mã đơn —
+        hai mốc giờ đóng sẵn trên hình.
+      </p>
+      <DocThem slug="hang-hoan" />
+    </section>
+
+    {/* ============ HD-01..03: BA BƯỚC ============ */}
+    <section class="khoi khoi--noi-full" data-bang="ready">
+      <span class="nhan-log"
+        >cách dùng — đúng ba bước, không có bước thứ tư</span
+      >
+      <h2>Việc của shop vẫn y như mọi ngày</h2>
+      <div class="luoi" style="margin-top:1.6rem;">
+        {
+          hd.map((k, i) => (
+            <div class="the-app the-app--teal hien">
+              <div class="tieu-de-the">Bước {i + 1}</div>
+              <p style="font-size:.95rem;color:var(--chu-diu);">
+                {k.data.cau_chot}
+              </p>
+            </div>
+          ))
         }
-        <img
-          class="anh-canh"
-          src={duongDan("anh/hang-luc-gui-di.webp")}
-          alt="Bàn gói hàng nhìn từ camera: món hàng còn nguyên seal đặt trong thùng carton mới."
-          width="1024"
-          height="640"
-          loading="lazy"
-          decoding="async"
-        />
-        <Watermark maDon={MA_DON_1} gio="2026-07-10 09:12:30" />
       </div>
-      <div class="canh canh--sau">
-        <span class="nhan-canh">LÚC NHẬN VỀ</span>
-        <img
-          class="anh-canh"
-          src={duongDan("anh/hang-luc-nhan-ve.webp")}
-          alt="Cùng bàn gói đó: thùng hàng hoàn đã bị rạch băng keo, bên trong là chiếc quần cũ."
-          width="1024"
-          height="640"
-          loading="lazy"
-          decoding="async"
-        />
-        <Watermark maDon={MA_DON_1} gio="2026-07-18 16:45:02" />
-      </div>
-    </div>
-    <p class="chu-mo" style="font-size:.85rem;margin-top:.8rem;max-width:34em;">
-      ▲ Ảnh dựng lại để minh hoạ, không phải video của shop. Cùng một mã đơn —
-      hai mốc giờ đóng sẵn trên hình.
-    </p>
-  </section>
+      <DocThem slug="huong-dan-3-buoc" />
+    </section>
 
-  {/* ============ HD-01..03: BA BƯỚC ============ */}
-  <section class="khoi khoi--noi-full" data-bang="ready">
-    <span class="nhan-log">cách dùng — đúng ba bước, không có bước thứ tư</span>
-    <h2>Việc của shop vẫn y như mọi ngày</h2>
-    <div class="luoi" style="margin-top:1.6rem;">
-      {
-        hd.map((k, i) => (
-          <div class="the-app the-app--teal hien">
-            <div class="tieu-de-the">Bước {i + 1}</div>
-            <p style="font-size:.95rem;color:var(--chu-diu);">
-              {k.data.cau_chot}
-            </p>
-          </div>
-        ))
-      }
-    </div>
-  </section>
+    {/* ============ GP-01 + ND-04 + SS: BẢNG SO SÁNH ============ */}
+    <section class="khoi khoi--hep" data-bang="rec" data-ma={MA_DON_1}>
+      <span class="nhan-log">vì sao không đơn nào bị sót</span>
+      <h2>{gp01.data.cau_chot}</h2>
+      <p class="mo-dau">{gp01.data.dien_giai}</p>
 
-  {/* ============ GP-01 + ND-04 + SS: BẢNG SO SÁNH ============ */}
-  <section class="khoi khoi--hep" data-bang="rec" data-ma={MA_DON_1}>
-    <span class="nhan-log">vì sao không đơn nào bị sót</span>
-    <h2>{gp01.data.cau_chot}</h2>
-    <p class="mo-dau">{gp01.data.dien_giai}</p>
-
-    {/* FR-023: chỉ so với quay bằng điện thoại, KHÔNG so với đối thủ nào */}
-    <h3 style="margin:2.4rem 0 .6rem;">{nd04.data.cau_chot}</h3>
-    <p class="mo-dau" style="margin-bottom:1.4rem;">{nd04.data.dien_giai}</p>
-    <div style="overflow-x:auto;">
-      {
-        /* th + scope: không phải trang trí — trình đọc màn hình phải đọc được
+      {/* FR-023: chỉ so với quay bằng điện thoại, KHÔNG so với đối thủ nào */}
+      <h3 style="margin:2.4rem 0 .6rem;">{nd04.data.cau_chot}</h3>
+      <p class="mo-dau" style="margin-bottom:1.4rem;">{nd04.data.dien_giai}</p>
+      <div style="overflow-x:auto;">
+        {
+          /* th + scope: không phải trang trí — trình đọc màn hình phải đọc được
            "ô này thuộc cột CoClipNha, dòng ...", nếu để td trắng thì bảng chỉ
            là một đống chữ rời (Lighthouse: td-has-header, sửa ở T046). */
-      }
-      <table class="bang-tn bang-ss hien">
-        <thead>
-          <tr>
-            <td></td>
-            <th scope="col" class="cot-dt">Quay bằng điện thoại</th>
-            <th scope="col" class="cot-ccn">CoClipNha</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            ss.map((k) => (
-              <tr>
-                <th scope="row">{k.data.cau_chot}</th>
-                <td class="cot-dt">{k.data.dien_giai}</td>
-                <td class="cot-ccn">{k.data.cot_them[0]}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
-  </section>
+        }
+        <table class="bang-tn bang-ss hien">
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col" class="cot-dt">Quay bằng điện thoại</th>
+              <th scope="col" class="cot-ccn">CoClipNha</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              ss.map((k) => (
+                <tr>
+                  <th scope="row">{k.data.cau_chot}</th>
+                  <td class="cot-dt">{k.data.dien_giai}</td>
+                  <td class="cot-ccn">{k.data.cot_them[0]}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <DocThem slug="quay-tay-khong-ben" />
+    </section>
 
-  {/* ============ GP-03: WATERMARK GIỜ THẬT ============ */}
-  <section class="khoi" data-bang="rec" data-ma={MA_DON_1}>
-    <span class="nhan-log">mã và giờ đóng thẳng lên hình</span>
-    <h2>{gp03.data.cau_chot}</h2>
-    <p class="mo-dau" style="margin-bottom:1.6rem;">{gp03.data.dien_giai}</p>
-    <div class="khung-minh-hoa hien">
-      {
-        /* Cận cảnh cắt từ CHÍNH tấm "lúc gửi đi" của GP-04 (cùng bàn, cùng góc
+    {/* ============ GP-03: WATERMARK GIỜ THẬT ============ */}
+    <section class="khoi" data-bang="rec" data-ma={MA_DON_1}>
+      <span class="nhan-log">mã và giờ đóng thẳng lên hình</span>
+      <h2>{gp03.data.cau_chot}</h2>
+      <p class="mo-dau" style="margin-bottom:1.6rem;">{gp03.data.dien_giai}</p>
+      <div class="khung-minh-hoa hien">
+        {
+          /* Cận cảnh cắt từ CHÍNH tấm "lúc gửi đi" của GP-04 (cùng bàn, cùng góc
            máy) — cố ý cắt gần hơn để không phải tấm y hệt lặp lại lần hai trên
            một trang. Ở đây watermark chạy đồng hồ thật (gioSong), nên khung
            hình phải khác GP-04: cùng một khung mà hai giờ khác nhau là tự mâu
            thuẫn với chính câu "mã và giờ không ai cãi được". */
-      }
-      <img
-        class="anh-canh"
-        src={duongDan("anh/hang-luc-gui-di-can-canh.webp")}
-        alt="Cận cảnh bàn gói: món hàng còn nguyên seal đang được đặt vào thùng carton."
-        width="1280"
-        height="720"
-        loading="lazy"
-        decoding="async"
-      />
-      <Watermark maDon={MA_DON_1} gioSong={true} />
-    </div>
-  </section>
-
-  {/* ============ GP-02: TÌM LẠI VIDEO ============ */}
-  <section class="khoi khoi--hep khoi--noi-full" data-bang="saved">
-    <span class="nhan-log">lúc khách khiếu nại — tìm lại trong 5 giây</span>
-    <h2>{gp02.data.cau_chot}</h2>
-    <p class="mo-dau" style="margin-bottom:1.6rem;">{gp02.data.dien_giai}</p>
-    {/* T062: chứng minh trực quan cho câu "dán vào, video hiện ra" */}
-    <DongNhatKy
-      dong={[
-        { loai: "mo", text: `Thư mục video · tìm: ${MA_DON_1}` },
-        { loai: "ok", text: `▸ ${FILE_GUI_DI}` },
-        { loai: "ok", text: `▸ ${FILE_NHAN_VE}` },
-        { loai: "mo", text: "— hai video: lúc gửi đi, và lúc mở hàng hoàn" },
-      ]}
-    />
-  </section>
-
-  {/* ============ GP-06 + GP-07 ============ */}
-  <section class="khoi" data-bang="ready">
-    <span class="nhan-log">còn ổ cứng thì sao?</span>
-    <h2>{gp06.data.cau_chot}</h2>
-    <div class="luoi" style="margin-top:1.6rem;align-items:start;">
-      <div>
-        <p class="mo-dau">{gp06.data.dien_giai}</p>
-        <p class="mo-dau" style="margin-top:1rem;">
-          <strong>{gp07.data.cau_chot}</strong>{" "}{gp07.data.dien_giai}
-        </p>
+        }
+        <img
+          class="anh-canh"
+          src={duongDan("anh/hang-luc-gui-di-can-canh.webp")}
+          alt="Cận cảnh bàn gói: món hàng còn nguyên seal đang được đặt vào thùng carton."
+          width="1280"
+          height="720"
+          loading="lazy"
+          decoding="async"
+        />
+        <Watermark maDon={MA_DON_1} gioSong={true} />
       </div>
-      <div>
-        {/* T063: thẻ ổ cứng + dòng tự dọn — chữ và màu lấy từ app thật */}
-        <div class="the-app the-app--teal hien" style="margin-bottom:1rem;">
-          <div class="tieu-de-the">💾 Ổ lưu video (D:)</div>
-          <div class="thanh-o">
-            <div
-              class="thanh-o-day"
-              style={`background:${bangMau.dark.disk_ok};`}
-            >
+      <DocThem slug="co-bang-chung" />
+    </section>
+
+    {/* ============ GP-02: TÌM LẠI VIDEO ============ */}
+    <section class="khoi khoi--hep khoi--noi-full" data-bang="saved">
+      <span class="nhan-log">lúc khách khiếu nại — tìm lại trong 5 giây</span>
+      <h2>{gp02.data.cau_chot}</h2>
+      <p class="mo-dau" style="margin-bottom:1.6rem;">{gp02.data.dien_giai}</p>
+      {/* T062: chứng minh trực quan cho câu "dán vào, video hiện ra" */}
+      <DongNhatKy
+        dong={[
+          { loai: "mo", text: `Thư mục video · tìm: ${MA_DON_1}` },
+          { loai: "ok", text: `▸ ${FILE_GUI_DI}` },
+          { loai: "ok", text: `▸ ${FILE_NHAN_VE}` },
+          { loai: "mo", text: "— hai video: lúc gửi đi, và lúc mở hàng hoàn" },
+        ]}
+      />
+      <DocThem slug="tim-video-5-giay" />
+    </section>
+
+    {/* ============ GP-06 + GP-07 ============ */}
+    <section class="khoi" data-bang="ready">
+      <span class="nhan-log">còn ổ cứng thì sao?</span>
+      <h2>{gp06.data.cau_chot}</h2>
+      <div class="luoi" style="margin-top:1.6rem;align-items:start;">
+        <div>
+          <p class="mo-dau">{gp06.data.dien_giai}</p>
+          <p class="mo-dau" style="margin-top:1rem;">
+            <strong>{gp07.data.cau_chot}</strong>{" "}{gp07.data.dien_giai}
+          </p>
+        </div>
+        <div>
+          {/* T063: thẻ ổ cứng + dòng tự dọn — chữ và màu lấy từ app thật */}
+          <div class="the-app the-app--teal hien" style="margin-bottom:1rem;">
+            <div class="tieu-de-the">💾 Ổ lưu video (D:)</div>
+            <div class="thanh-o">
+              <div
+                class="thanh-o-day"
+                style={`background:${bangMau.dark.disk_ok};`}
+              >
+              </div>
+            </div>
+            <strong>Còn trống 377 GB — thoải mái</strong>
+            <div class="chu-mo" style="font-size:.85rem;">
+              Còn quay thoải mái nhiều tháng nữa
             </div>
           </div>
-          <strong>Còn trống 377 GB — thoải mái</strong>
-          <div class="chu-mo" style="font-size:.85rem;">
-            Còn quay thoải mái nhiều tháng nữa
-          </div>
+          <DongNhatKy
+            dong={[{ loai: "vang", text: dongDonDep(40, 30, 512) }]}
+          />
         </div>
-        <DongNhatKy dong={[{ loai: "vang", text: dongDonDep(40, 30, 512) }]} />
       </div>
-    </div>
-  </section>
+      <DocThem slug="khong-ton-o-cung" />
+    </section>
 
-  {/* ============ GP-05 ============ */}
-  <section
-    class="khoi khoi--hep khoi--noi-full khoi--teal-vien"
-    data-bang="ready"
-  >
-    <span class="nhan-log">video của shop là của shop</span>
-    <h2>{gp05.data.cau_chot}</h2>
-    <p class="mo-dau">{gp05.data.dien_giai}</p>
-  </section>
+    {/* ============ GP-05 ============ */}
+    <section
+      class="khoi khoi--hep khoi--noi-full khoi--teal-vien"
+      data-bang="ready"
+    >
+      <span class="nhan-log">video của shop là của shop</span>
+      <h2>{gp05.data.cau_chot}</h2>
+      <p class="mo-dau">{gp05.data.dien_giai}</p>
+    </section>
 
-  {
-    /* ============ TB-03: TIỀN BỎ RA vs TIỀN MẤT (đúng 1 dòng, FR-024) ====== */
-  }
-  <section class="khoi khoi--hep" data-bang="ready">
-    <p class="cau-roi">{tb03.data.cau_chot}</p>
-    <p class="chu-mo" style="font-size:.9rem;margin-top:.5rem;">
-      {tb03.data.dien_giai}
-    </p>
-  </section>
-
-  {/* ============ BC-01 (doi ngu) + TN ============ */}
-  <section class="khoi" data-bang="warn">
-    <span class="nhan-log">vì sao có phần mềm này</span>
-    <h2>{bc01.data.cau_chot}</h2>
-    <p class="mo-dau" style="margin-bottom:2rem;">{bc01.data.dien_giai}</p>
-    <div class="the-app the-app--vang hien" style="margin-bottom:1.4rem;">
-      <div class="tieu-de-the">Vì sao băng phía trên đang vàng?</div>
-      <p style="font-size:.95rem;color:var(--chu-diu);">
-        Đó là cảnh báo <strong>{tn05.data.cau_chot.toLowerCase()}</strong>:{" "}
-        {tn05.data.dien_giai}
+    {
+      /* ============ TB-03: TIỀN BỎ RA vs TIỀN MẤT (đúng 1 dòng, FR-024) ====== */
+    }
+    <section class="khoi khoi--hep" data-bang="ready">
+      <p class="cau-roi">{tb03.data.cau_chot}</p>
+      <p class="chu-mo" style="font-size:.9rem;margin-top:.5rem;">
+        {tb03.data.dien_giai}
       </p>
-    </div>
-    <h3 style="margin-bottom:.8rem;">Và những thứ nhỏ mà chạm việc thật:</h3>
-    <div style="overflow-x:auto;">
-      <table class="bang-tn hien">
+    </section>
+
+    {/* ============ BC-01 (doi ngu) + TN ============ */}
+    <section class="khoi" data-bang="warn">
+      <span class="nhan-log">vì sao có phần mềm này</span>
+      <h2>{bc01.data.cau_chot}</h2>
+      <p class="mo-dau" style="margin-bottom:2rem;">{bc01.data.dien_giai}</p>
+      <div class="the-app the-app--vang hien" style="margin-bottom:1.4rem;">
+        <div class="tieu-de-the">Vì sao băng phía trên đang vàng?</div>
+        <p style="font-size:.95rem;color:var(--chu-diu);">
+          Đó là cảnh báo <strong>{tn05.data.cau_chot.toLowerCase()}</strong>:{
+            " "
+          }
+          {tn05.data.dien_giai}
+        </p>
+      </div>
+      <h3 style="margin-bottom:.8rem;">Và những thứ nhỏ mà chạm việc thật:</h3>
+      <div style="overflow-x:auto;">
+        <table class="bang-tn hien">
+          {
+            tn.map((k) => (
+              <tr>
+                <td>{k.data.cau_chot}</td>
+                <td>{k.data.dien_giai}</td>
+              </tr>
+            ))
+          }
+        </table>
+      </div>
+    </section>
+
+    {/* ============ NGƯỜI DÙNG ĐẦU TIÊN ============ */}
+    <section class="khoi" data-bang="nen">
+      <span class="nhan-log">người dùng đầu tiên</span>
+      <h2>
+        Người dùng đầu tiên <span class="diem-teal">vẫn đang dùng mỗi ngày</span
+        >
+      </h2>
+      <div class="hien" style="margin-top:1.6rem;">
+        <NguoiDungDauTien />
+      </div>
+      <DocThem slug="zin-zin-motor" />
+    </section>
+
+    {/* ============ SM-01 ============ */}
+    <section
+      class="khoi khoi--hep khoi--noi-full khoi--teal-vien"
+      data-bang="nen"
+      style="text-align:center;"
+    >
+      <span
+        class="logo-c"
+        style="width:2.2rem;height:2.2rem;border-width:5px;margin:0 auto 1.2rem;display:block;"
+        aria-hidden="true"></span>
+      <h2 style="max-width:22ch;margin:0 auto 1rem;">{sm01.data.cau_chot}</h2>
+      <p class="mo-dau" style="margin:0 auto;">{sm01.data.dien_giai}</p>
+    </section>
+
+    {/* ============ VD-01 ============ */}
+    {
+      VIDEO_HUONG_DAN && (
+        <section class="khoi khoi--hep" id="video-that" data-bang="nen">
+          <span class="nhan-log">nói thì hay — thật không?</span>
+          <h2>{vd01.data.cau_chot}</h2>
+          <p class="mo-dau" style="margin-bottom:1.6rem;">
+            {vd01.data.dien_giai}
+          </p>
+          <YoutubeFacade
+            tieuDeVideo={vd01.data.cau_chot}
+            videoId={VIDEO_HUONG_DAN}
+            chuDuoi={CHU_DUOI_VD01}
+            anhNen={ANH_POSTER_APP}
+          />
+        </section>
+      )
+    }
+
+    {/* ============ KG-01 ============ */}
+    <section
+      class="khoi khoi--hep khoi--noi-full"
+      id="tai-ve"
+      data-bang="ready"
+      style="text-align:center;"
+    >
+      <h2>Tải CoClipNha về bàn gói của shop</h2>
+      <p
+        style="display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin-top:1.4rem;"
+      >
+        <a
+          class="nut nut--chinh"
+          href={duongDan("tai-ve/")}
+          style="font-size:1.15rem;padding:1rem 2.4rem;"
+          >{kg01.data.nut ?? kg01.data.cau_chot}</a
+        >
+        <a class="nut nut--vien" href={duongDan("ung-ho/")}
+          >🎁 Ủng hộ CoClipNha</a
+        >
+      </p>
+      <p class="chu-mo" style="font-size:.9rem;margin-top:.8rem;">
+        {kg01.data.dien_giai}
+      </p>
+      <DocThem slug="mien-phi-va-ung-ho" />
+    </section>
+
+    {/* ============ TG-01..06 + KN-02: TRỢ GIÚP ============ */}
+    <section class="khoi" data-bang="nen">
+      <span class="nhan-log">trợ giúp &amp; phản hồi</span>
+      <h2>Cần gì thêm, vào đây</h2>
+      <div class="luoi" style="margin-top:1.6rem;">
         {
-          tn.map((k) => (
-            <tr>
-              <td>{k.data.cau_chot}</td>
-              <td>{k.data.dien_giai}</td>
-            </tr>
+          tg.map((k) => (
+            <a class="the-link hien" href={duongDan(TG_SLUG[k.data.ma])}>
+              <strong>{k.data.cau_chot}</strong>
+              <span>{k.data.dien_giai}</span>
+            </a>
           ))
         }
-      </table>
-    </div>
-  </section>
-
-  {/* ============ NGƯỜI DÙNG ĐẦU TIÊN ============ */}
-  <section class="khoi" data-bang="nen">
-    <span class="nhan-log">người dùng đầu tiên</span>
-    <h2>
-      Người dùng đầu tiên <span class="diem-teal">vẫn đang dùng mỗi ngày</span>
-    </h2>
-    <div class="hien" style="margin-top:1.6rem;">
-      <NguoiDungDauTien />
-    </div>
-  </section>
-
-  {/* ============ SM-01 ============ */}
-  <section
-    class="khoi khoi--hep khoi--noi-full khoi--teal-vien"
-    data-bang="nen"
-    style="text-align:center;"
-  >
-    <span
-      class="logo-c"
-      style="width:2.2rem;height:2.2rem;border-width:5px;margin:0 auto 1.2rem;display:block;"
-      aria-hidden="true"></span>
-    <h2 style="max-width:22ch;margin:0 auto 1rem;">{sm01.data.cau_chot}</h2>
-    <p class="mo-dau" style="margin:0 auto;">{sm01.data.dien_giai}</p>
-  </section>
-
-  {/* ============ VD-01 ============ */}
-  {
-    VIDEO_HUONG_DAN && (
-      <section class="khoi khoi--hep" id="video-that" data-bang="nen">
-        <span class="nhan-log">nói thì hay — thật không?</span>
-        <h2>{vd01.data.cau_chot}</h2>
-        <p class="mo-dau" style="margin-bottom:1.6rem;">
-          {vd01.data.dien_giai}
-        </p>
-        <YoutubeFacade
-          tieuDeVideo={vd01.data.cau_chot}
-          videoId={VIDEO_HUONG_DAN}
-          chuDuoi={CHU_DUOI_VD01}
-          anhNen={ANH_POSTER_APP}
-        />
-      </section>
-    )
-  }
-
-  {/* ============ KG-01 ============ */}
-  <section
-    class="khoi khoi--hep khoi--noi-full"
-    id="tai-ve"
-    data-bang="ready"
-    style="text-align:center;"
-  >
-    <h2>Tải CoClipNha về bàn gói của shop</h2>
-    <p
-      style="display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin-top:1.4rem;"
-    >
-      <a
-        class="nut nut--chinh"
-        href={duongDan("tai-ve/")}
-        style="font-size:1.15rem;padding:1rem 2.4rem;"
-        >{kg01.data.nut ?? kg01.data.cau_chot}</a
-      >
-      <a class="nut nut--vien" href={duongDan("ung-ho/")}>🎁 Ủng hộ CoClipNha</a
-      >
-    </p>
-    <p class="chu-mo" style="font-size:.9rem;margin-top:.8rem;">
-      {kg01.data.dien_giai}
-    </p>
-  </section>
-
-  {/* ============ TG-01..06 + KN-02: TRỢ GIÚP ============ */}
-  <section class="khoi" data-bang="nen">
-    <span class="nhan-log">trợ giúp &amp; phản hồi</span>
-    <h2>Cần gì thêm, vào đây</h2>
-    <div class="luoi" style="margin-top:1.6rem;">
-      {
-        tg.map((k) => (
-          <a class="the-link hien" href={duongDan(TG_SLUG[k.data.ma])}>
-            <strong>{k.data.cau_chot}</strong>
-            <span>{k.data.dien_giai}</span>
-          </a>
-        ))
-      }
-    </div>
-    {
-      /* T068: kênh hỏi nhanh (KN-02) — link m.me thật đã có 22/08/2026, khai ở
-         src/lib/kenhKetNoi.ts; chưa có thì tự về dạng chữ chờ (FR-021) */
-    }
-    <div class="the-app the-app--teal hien hoi-nhanh">
-      <div>
-        <strong style="font-family:var(--font-tit);font-size:1.05rem;"
-          >{kn02.data.cau_chot}</strong
-        >
-        <p style="font-size:.92rem;color:var(--chu-diu);margin-top:.2rem;">
-          {kn02.data.dien_giai}
-        </p>
       </div>
       {
-        LINK_MESSENGER ? (
-          <a class="nut nut--vien" href={LINK_MESSENGER} rel="noopener">
-            💬 {kn02.data.nut}
-          </a>
-        ) : (
-          <span class="nut nut--vien nut-cho">
-            💬 {kn02.data.nut} — đang chờ link
-          </span>
-        )
+        /* T068: kênh hỏi nhanh (KN-02) — link m.me thật đã có 22/08/2026, khai ở
+         src/lib/kenhKetNoi.ts; chưa có thì tự về dạng chữ chờ (FR-021) */
       }
-    </div>
-  </section>
+      <div class="the-app the-app--teal hien hoi-nhanh">
+        <div>
+          <strong style="font-family:var(--font-tit);font-size:1.05rem;"
+            >{kn02.data.cau_chot}</strong
+          >
+          <p style="font-size:.92rem;color:var(--chu-diu);margin-top:.2rem;">
+            {kn02.data.dien_giai}
+          </p>
+        </div>
+        {
+          LINK_MESSENGER ? (
+            <a class="nut nut--vien" href={LINK_MESSENGER} rel="noopener">
+              💬 {kn02.data.nut}
+            </a>
+          ) : (
+            <span class="nut nut--vien nut-cho">
+              💬 {kn02.data.nut} — đang chờ link
+            </span>
+          )
+        }
+      </div>
+    </section>
+  </main>
 </BaseLayout>
 
 <style>

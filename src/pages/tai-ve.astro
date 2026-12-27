@@ -34,6 +34,7 @@ import {
   CHU_DUOI_VD01,
   ANH_POSTER_APP,
 } from "../lib/video";
+import DocThem from "../components/DocThem.astro";
 import TheThietBi from "../components/TheThietBi.astro";
 import VanBan from "../components/VanBan.astro";
 import { layKhoi } from "../lib/khoiNoiDung";
@@ -172,6 +173,7 @@ const schemaPhanMem = {
             tieuDeVideo="Cách cài đặt CoClipNha"
             videoId={VIDEO_CAI_DAT}
           />
+          <DocThem slug="huong-dan-3-buoc" />
         </section>
       )
     }

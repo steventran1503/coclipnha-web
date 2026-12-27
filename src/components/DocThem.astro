@@ -1,0 +1,47 @@
+---
+// Một dòng "Đọc thêm: <tít bài>" dẫn tới bài viết nói sâu về đúng chuyện vừa
+// đọc (27/12/2026).
+//
+// Vì sao có: trước đó trang chủ chỉ dẫn tới /bai-viet/ chung chung, không trỏ
+// thẳng bài nào. Search Console 27/12 cho thấy Google gần 3 tháng chưa ghé lại
+// 4 trang — bài viết nằm sâu, ít đường tới thì Google coi là ít quan trọng.
+//
+// Chữ của link là TÍT THẬT của bài (đọc từ kho), không viết câu mời riêng: tít
+// chính là câu người ta gõ tìm. Gọi slug không có hoặc bài chưa xong là build
+// hỏng ngay, không để lọt link vào trang trống.
+import { getCollection } from "astro:content";
+import { DE_TAI_BAI_VIET } from "../lib/baiViet";
+import { duongDan } from "../lib/duongDan";
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const bai = (await getCollection("bai-viet")).find((b) => b.id === slug);
+if (!bai || !DE_TAI_BAI_VIET.some((t) => t.slug === slug && t.daXong)) {
+  throw new Error(`DocThem: không có bài viết đã xong nào tên "${slug}".`);
+}
+---
+
+<p class="doc-them">
+  <span>Đọc thêm:</span>{" "}
+  <a href={duongDan(`bai-viet/${slug}/`)}>{bai.data.tit} →</a>
+</p>
+
+<style>
+  .doc-them {
+    margin-top: 1.4rem;
+    font-size: 0.95rem;
+    max-width: 44rem;
+    color: var(--chu-mo);
+  }
+  /* Gạch chân: link nằm giữa câu, chỉ khác màu thì người mù màu không thấy
+     (WCAG 1.4.1). Padding kéo vùng chạm lên cho ngón tay. */
+  .doc-them a {
+    display: inline-block;
+    padding: 0.45rem 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

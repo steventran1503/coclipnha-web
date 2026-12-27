@@ -6,6 +6,7 @@
 // BĂNG TRẠNG THÁI app hiện gì ở mỗi bước — chữ băng đọc từ nguồn sự thật
 // (layChuBang), KHÔNG gõ lại, để app đổi chữ là web hết lệch.
 import TrangTroGiup from "../../layouts/TrangTroGiup.astro";
+import DocThem from "../../components/DocThem.astro";
 import YoutubeFacade from "../../components/YoutubeFacade.astro";
 import BangTrangThai from "../../components/app-mophong/BangTrangThai.astro";
 // VanBan đổi `Ctrl + C` trong kho thông điệp thành phím bấm <kbd>.
@@ -163,6 +164,7 @@ const BUOC: { bang: "ready" | "rec" | "saved"; maDon?: string }[] = [
       tieuDeVideo={gp02.data.cau_chot}
       videoId={VIDEO_TIM_LAI}
     />
+    <DocThem slug="tim-video-5-giay" />
   </section>
 
   <p class="ghi-chu chu-mo">
