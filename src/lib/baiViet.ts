@@ -1,4 +1,4 @@
-// Bản đồ 8 đề tài bài viết — nguồn: docs/web/kho-thong-diep.md mục 10 "Bản đồ
+// Bản đồ các đề tài bài viết — nguồn: docs/web/kho-thong-diep.md mục 10 "Bản đồ
 // khối → video tự động" (mỗi clip cũng là một bài viết, xem khối BV). Danh
 // sách này là cấu trúc điều hướng (slug, thứ tự), KHÔNG phải nội dung — tít +
 // tóm tắt mỗi thẻ vẫn đọc qua layKhoi(maChinh) tại nơi dùng (FR-003).
@@ -17,6 +17,9 @@ export interface DeTaiBaiViet {
 
 export const DE_TAI_BAI_VIET: DeTaiBaiViet[] = [
   { slug: "hang-hoan", maChinh: "ND-02", maPhu: "GP-04", daXong: true },
+  // Bài thứ 9 (30/12/2026): viết theo hướng dẫn chính thức của Shopee, đứng
+  // cạnh bài hàng hoàn để "Đọc tiếp" nối hai bài với nhau.
+  { slug: "khieu-nai-hang-hoan-shopee", maChinh: "GP-04", daXong: true },
   {
     slug: "quay-tay-khong-ben",
     maChinh: "ND-04",

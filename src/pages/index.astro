@@ -36,6 +36,12 @@ import {
 // Hai mã vận đơn Shopee THẬT của ZIN ZIN MOTOR (chủ dự án cấp 24-25/07/2026).
 // Dùng ở mọi chỗ trang chủ minh hoạ một đơn cụ thể — không dùng mã tự đặt.
 const MA_DON_1 = "SHOPEEVTPVN2606875138465";
+// Mã trên tem kiện khách TRẢ HÀNG (30/12/2026). Shopee dán tem mã MỚI cho đơn
+// trả hàng, khác mã lúc gửi (chủ dự án xác nhận). Đang CHỜ một mã hoàn thật của
+// shop: có mã thì điền vào đây, hình GP-04 và khung nhật ký GP-02 tự đổi theo.
+// Còn trống thì hai chỗ đó vẫn chạy bằng mã lúc gửi như trước.
+const MA_DON_HOAN: string = "";
+const MA_LUC_NHAN_VE = MA_DON_HOAN || MA_DON_1;
 
 const titD = await layKhoi("TIT-D");
 const nd02 = await layKhoi("ND-02");
@@ -115,7 +121,7 @@ const nd02Tach = tachHaiKieu(nd02.data.dien_giai);
 // Hai video cùng một đơn, hai mốc giờ khác nhau (GP-02) — tên file sinh từ
 // đúng khuôn `ten_file_video` trong nguồn sự thật, không gõ tay (FR-006).
 const FILE_GUI_DI = sinhTenFile(MA_DON_1, "2026-07-10_09-12-30");
-const FILE_NHAN_VE = sinhTenFile(MA_DON_1, "2026-07-18_16-45-02");
+const FILE_NHAN_VE = sinhTenFile(MA_LUC_NHAN_VE, "2026-07-18_16-45-02");
 
 // Dữ liệu có cấu trúc cho trang chủ (29/09/2026): Organization + WebSite —
 // cho Google và trợ lý AI biết "CoClipNha" là một tổ chức có web này và các
@@ -260,6 +266,7 @@ const MO_TA_GOOGLE =
           <p style="margin-top:1.6rem;color:var(--chu-diu);">{nd02Tach.ket}</p>
         )
       }
+      <DocThem slug="khieu-nai-hang-hoan-shopee" />
     </section>
 
     {/* ============ GP-04: HÀNG HOÀN ============ */}
@@ -307,14 +314,14 @@ const MO_TA_GOOGLE =
             loading="lazy"
             decoding="async"
           />
-          <Watermark maDon={MA_DON_1} gio="2026-07-18 16:45:02" />
+          <Watermark maDon={MA_LUC_NHAN_VE} gio="2026-07-18 16:45:02" />
         </div>
       </div>
       <p
         class="chu-mo"
         style="font-size:.85rem;margin-top:.8rem;max-width:34em;"
       >
-        ▲ Ảnh dựng lại để minh hoạ, không phải video của shop. Cùng một mã đơn —
+        ▲ Ảnh dựng lại để minh hoạ, không phải video của shop. Cùng một đơn —
         hai mốc giờ đóng sẵn trên hình.
       </p>
       <DocThem slug="hang-hoan" />
@@ -417,6 +424,14 @@ const MO_TA_GOOGLE =
         dong={[
           { loai: "mo", text: `Thư mục video · tìm: ${MA_DON_1}` },
           { loai: "ok", text: `▸ ${FILE_GUI_DI}` },
+          ...(MA_DON_HOAN
+            ? [
+                {
+                  loai: "mo" as const,
+                  text: `Thư mục video · tìm: ${MA_DON_HOAN}`,
+                },
+              ]
+            : []),
           { loai: "ok", text: `▸ ${FILE_NHAN_VE}` },
           { loai: "mo", text: "— hai video: lúc gửi đi, và lúc mở hàng hoàn" },
         ]}

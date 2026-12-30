@@ -119,10 +119,10 @@
       "ma": "GP-04",
       "nhom": "GP",
       "cau_chot": "Quay lúc gói. Quay cả lúc mở hàng hoàn.",
-      "dien_giai": "Đơn bị trả về, shop quét lại chính mã vận đơn đó rồi mở thùng trước camera. Giờ shop có hai video của cùng một đơn: lúc gửi đi và lúc nhận về. Đặt cạnh nhau là thấy ngay bên trong đã đổi hay chưa. Nếu hàng hoàn không còn mã vận đơn, dùng mã QR \"start\" in sẵn cũng quay được như thường.",
+      "dien_giai": "Đơn bị trả về, shop quét mã trên kiện hàng hoàn rồi mở thùng trước camera. Giờ shop có hai video của cùng một đơn: lúc gửi đi và lúc nhận về. Đặt cạnh nhau là thấy ngay bên trong đã đổi hay chưa. Nếu hàng hoàn không còn mã vận đơn, dùng mã QR \"start\" in sẵn cũng quay được như thường.",
       "nut": null,
       "cot_them": [],
-      "canh_cho_video": "hai video cùng một mã đơn mở song song — bên trái hàng mới, bên phải hàng đã dùng.",
+      "canh_cho_video": "hai video của cùng một đơn mở song song — bên trái hàng mới, bên phải hàng đã dùng.",
       "truong_khac": {},
       "trang_su_dung": [
         "index"
@@ -540,7 +540,7 @@
       "cau_chot": "Quay chiều về (hàng hoàn)",
       "dien_giai": "Ít ai nhớ quay",
       "cot_them": [
-        "Quét lại mã là quay tiếp"
+        "Quét mã trên kiện hoàn là quay"
       ],
       "nut": null,
       "canh_cho_video": null,
@@ -1078,7 +1078,7 @@
         "video đóng gói làm bằng chứng"
       ],
       "ngay_dang": "2026-09-29",
-      "ngay_sua": "2026-09-29",
+      "ngay_sua": "2026-12-30",
       "tom_tat": "Quay video đóng gói bằng điện thoại hay bị bỏ giữa chừng không phải vì shop lười, mà vì mỗi đơn kéo theo bốn việc tay: bấm quay, bấm dừng, đặt tên, cất vào thư mục. Bỏ được bốn việc đó — để máy nhìn thấy mã vận đơn là tự quay, tự đặt tên theo mã — thì việc quay mới trụ được qua những ngày trăm đơn.",
       "than_bai": [
         {
@@ -1162,7 +1162,7 @@
             "**Bấm quay từng đơn** — điện thoại: tự nhớ, quên là mất. CoClipNha: quét mã là quay.",
             "**Tên video** — điện thoại: VID_20260712.mp4. CoClipNha: chính là mã vận đơn.",
             "**Tìm video lúc khiếu nại** — điện thoại: lục cả trăm video. CoClipNha: dán mã đơn vào ô tìm kiếm là ra.",
-            "**Quay lúc mở hàng hoàn** — điện thoại: ít ai nhớ quay. CoClipNha: quét lại mã đơn đó là có thêm video chiều về."
+            "**Quay lúc mở hàng hoàn** — điện thoại: ít ai nhớ quay. CoClipNha: quét mã trên kiện hoàn là có thêm video chiều về."
           ]
         },
         {
@@ -1522,7 +1522,7 @@
         "video đóng gói phụ tùng xe máy"
       ],
       "ngay_dang": "2026-09-29",
-      "ngay_sua": "2026-09-29",
+      "ngay_sua": "2026-12-30",
       "tom_tat": "Người bán online ở Việt Nam đang chịu tỷ lệ hàng hoàn cao, có cả hàng trả về đã bị dùng hay bị tráo — báo chí đã ghi lại nhiều lần. ZIN ZIN MOTOR, một shop phụ tùng xe máy, là đối tác thử nghiệm dùng CoClipNha hằng ngày từ những bản chạy thử đầu tiên và đã khiếu nại thành công nhiều lần nhờ video quay lúc gói hàng.",
       "than_bai": [
         {
@@ -1599,7 +1599,7 @@
           "loai": "ul",
           "muc": [
             "**Quay đều, không chọn đơn.** Đơn bị khiếu nại thường là đơn không ai ngờ. Để máy tự quay theo mã vận đơn thì không phải chọn.",
-            "**Quay cả chiều về.** Hàng hoàn về, quét lại chính mã vận đơn đó rồi mở thùng trước camera — có hai video của cùng một đơn để đặt cạnh nhau. Chi tiết ở bài [hàng hoàn](/bai-viet/hang-hoan/).",
+            "**Quay cả chiều về.** Hàng hoàn về, quét mã trên kiện rồi mở thùng trước camera — có hai video của cùng một đơn để đặt cạnh nhau. Chi tiết ở bài [hàng hoàn](/bai-viet/hang-hoan/).",
             "**Tìm được trong vài giây.** Video đặt tên theo mã vận đơn thì lúc khách nhắn là trả lời được ngay."
           ]
         },
@@ -1911,7 +1911,7 @@
         "tìm video theo mã vận đơn"
       ],
       "ngay_dang": "2026-09-29",
-      "ngay_sua": "2026-09-29",
+      "ngay_sua": "2026-12-30",
       "tom_tat": "Với CoClipNha, mỗi video đóng gói được đặt tên bằng chính mã vận đơn. Khi khách khiếu nại, shop chép mã vận đơn trong tin nhắn, mở thư mục video, dán mã vào ô tìm kiếm của Windows — video đúng đơn hiện ra, không cần nhớ hôm đó ngày mấy.",
       "than_bai": [
         {
@@ -1989,11 +1989,11 @@
         },
         {
           "loai": "h2",
-          "chu": "Đơn hàng hoàn: hai video cùng một mã"
+          "chu": "Đơn hàng hoàn: hai video, thường là hai mã"
         },
         {
           "loai": "p",
-          "chu": "Nếu shop quay cả lúc mở hàng hoàn (quét lại chính mã vận đơn đó rồi mở thùng trước camera), tìm theo mã sẽ ra **hai video**: một lúc gửi đi, một lúc nhận về. Phần giờ trong tên cho biết cái nào trước cái nào. Đặt hai video cạnh nhau là thấy ngay bên trong đã đổi hay chưa — xem thêm bài [hàng hoàn](/bai-viet/hang-hoan/)."
+          "chu": "Nếu shop quay cả lúc mở hàng hoàn thì đơn đó có **hai video**: một lúc gửi đi, một lúc nhận về. Đơn khách bấm trả hàng về với tem mã mới, nên tìm hai lần: dán mã lúc gửi ra video đóng gói, dán mã trên kiện hoàn ra video mở hàng. Kiện nào vẫn giữ mã cũ thì tìm một lần là ra cả hai, phần giờ trong tên cho biết cái nào trước. Đặt hai video cạnh nhau là thấy ngay bên trong đã đổi hay chưa — xem thêm bài [hàng hoàn](/bai-viet/hang-hoan/)."
         },
         {
           "loai": "h2",
@@ -2050,8 +2050,8 @@
         "khách dùng rồi trả hàng"
       ],
       "ngay_dang": "2026-07-30",
-      "ngay_sua": "2026-09-29",
-      "tom_tat": "Khi hàng hoàn về bị tráo hoặc đã bị dùng, shop cần chứng minh cả hai đầu: hàng lúc gửi đi ra sao và hàng lúc nhận về ra sao. Cách làm là quay lúc gói, rồi khi hàng hoàn về thì quét lại chính mã vận đơn đó và mở thùng trước camera. Có hai video của cùng một đơn, đặt cạnh nhau là thấy ngay bên trong đã đổi hay chưa.",
+      "ngay_sua": "2026-12-30",
+      "tom_tat": "Khi hàng hoàn về bị tráo hoặc đã bị dùng, shop cần chứng minh cả hai đầu: hàng lúc gửi đi ra sao và hàng lúc nhận về ra sao. Cách làm là quay lúc gói, rồi khi hàng hoàn về thì quét mã trên kiện và mở thùng trước camera. Có hai video của cùng một đơn, đặt cạnh nhau là thấy ngay bên trong đã đổi hay chưa.",
       "than_bai": [
         {
           "loai": "p",
@@ -2095,11 +2095,11 @@
         },
         {
           "loai": "h2",
-          "chu": "Cách làm: quay hai đầu, cùng một mã vận đơn"
+          "chu": "Cách làm: quay cả hai đầu của một đơn"
         },
         {
           "loai": "p",
-          "chu": "Với CoClipNha, đầu gửi đi đã có sẵn: mỗi đơn gói đều được quay, tên video là mã vận đơn. Khi đơn bị trả về, shop quét lại chính mã vận đơn đó rồi mở thùng trước camera. Giờ shop có **hai video của cùng một đơn**: lúc gửi đi và lúc nhận về."
+          "chu": "Với CoClipNha, đầu gửi đi đã có sẵn: mỗi đơn gói đều được quay, tên video là mã vận đơn. Khi đơn bị trả về, shop quét mã trên kiện hoàn rồi mở thùng trước camera. Giờ shop có **hai video của cùng một đơn**: lúc gửi đi và lúc nhận về."
         },
         {
           "loai": "anh",
@@ -2112,13 +2112,13 @@
             {
               "src": "anh/hang-luc-nhan-ve.webp",
               "alt": "Video lúc nhận về: mở thùng hàng hoàn, bên trong là một cái quần cũ",
-              "chu_thich": "Lúc nhận về: cùng mã vận đơn, bên trong đã khác."
+              "chu_thich": "Lúc nhận về: vẫn đơn đó, bên trong đã khác."
             }
           ]
         },
         {
           "loai": "p",
-          "chu": "Đặt hai video cạnh nhau là thấy ngay bên trong đã đổi hay chưa. Tìm lại cũng dễ: dán mã vận đơn vào ô tìm kiếm của thư mục là ra cả hai video, phần giờ trong tên cho biết cái nào trước cái nào."
+          "chu": "Đặt hai video cạnh nhau là thấy ngay bên trong đã đổi hay chưa. Tìm lại cũng dễ: dán mã lúc gửi vào ô tìm kiếm của thư mục là ra video đóng gói, dán mã trên kiện hoàn là ra video mở hàng."
         },
         {
           "loai": "h2",
@@ -2128,7 +2128,7 @@
           "loai": "ol",
           "muc": [
             "**Chưa rạch băng keo khi chưa tới camera.** Thùng hoàn về cứ để nguyên, mang thẳng tới bàn gói.",
-            "**Quét mã vận đơn trên thùng.** Nếu app báo mã này đã quay rồi, đưa mã ra khỏi camera 2 giây rồi quét lại là quay.",
+            "**Quét mã trên tem kiện hoàn.** Đơn khách bấm trả hàng dán tem mã mới, cứ quét mã mới đó và đặt tờ giấy ghi mã đơn gốc vào khung hình. Nếu tem vẫn là mã cũ và app báo đã quay rồi, đưa mã ra khỏi camera 2 giây rồi quét lại là quay.",
             "**Thùng mất tem vận đơn?** Bấm nút Đơn Ngoài hoặc đưa mã QR START in sẵn vào khung hình — vẫn quay như thường. Nhớ đọc mã đơn hoặc để giấy ghi mã đơn trong khung hình.",
             "**Xoay thùng cho camera thấy các mặt**, nhất là chỗ băng keo — thấy thùng còn nguyên hay đã bị mở dán lại.",
             "**Mở thùng, lấy từng món ra** ngay dưới camera. Chỗ nào hư, bẩn, khác hàng thì đưa sát ống kính vài giây.",
@@ -2147,8 +2147,8 @@
           "loai": "ul",
           "muc": [
             "Gửi **cả hai video**: lúc gói và lúc mở hàng hoàn. Ghi rõ mã đơn, giờ quay, và mốc giây thấy chỗ khác biệt.",
-            "Làm theo quy trình và thời hạn khiếu nại của sàn mình đang bán — mỗi sàn có cách nộp bằng chứng riêng.",
-            "Chép hai video sang một thư mục riêng khi tranh chấp còn kéo dài, để chế độ tự dọn video cũ không xoá mất."
+            "Làm theo quy trình và thời hạn khiếu nại của sàn mình đang bán — mỗi sàn có cách nộp bằng chứng riêng. Shop bán trên Shopee xem [thời hạn và bằng chứng Shopee cần](/bai-viet/khieu-nai-hang-hoan-shopee/).",
+            "Chép hai video sang một thư mục riêng đặt tên theo mã đơn khi tranh chấp còn kéo dài, để chế độ tự dọn video cũ không xoá mất."
           ]
         },
         {
@@ -2159,7 +2159,7 @@
       "hoi_dap": [
         {
           "hoi": "Hàng hoàn về bị tráo thì shop cần bằng chứng gì?",
-          "dap": "Cần video lúc gói hàng gửi đi và video lúc mở thùng hàng hoàn, cùng một mã vận đơn, quay liền mạch từ lúc thùng còn nguyên băng keo. Hai video đặt cạnh nhau cho thấy bên trong đã đổi hay chưa."
+          "dap": "Cần video lúc gói hàng gửi đi và video lúc mở thùng hàng hoàn của cùng đơn đó, quay liền mạch từ lúc thùng còn nguyên băng keo. Hai video đặt cạnh nhau cho thấy bên trong đã đổi hay chưa."
         },
         {
           "hoi": "Quét lại mã vận đơn đã quay thì CoClipNha có quay đè video cũ không?",
@@ -2181,6 +2181,199 @@
         }
       ],
       "so_chu": 738
+    },
+    {
+      "slug": "khieu-nai-hang-hoan-shopee",
+      "tit": "Khiếu nại hàng hoàn Shopee: thời hạn, bằng chứng, cách làm",
+      "mo_ta": "Hàng hoàn Shopee về bị tráo, thiếu, bể vỡ: shop có 2 ngày để khiếu nại. Loại nào cần video đóng gói, loại nào cần video mở hàng hoàn, bấm vào đâu.",
+      "tu_khoa": [
+        "khiếu nại hàng hoàn shopee",
+        "người bán khiếu nại trả hàng hoàn tiền shopee",
+        "video mở hàng hoàn shopee",
+        "shopee hoàn tiền ngay người bán khiếu nại",
+        "bằng chứng đóng gói shopee"
+      ],
+      "ngay_dang": "2026-12-30",
+      "ngay_sua": "2026-12-30",
+      "tom_tat": "Đơn trả hàng/hoàn tiền trên Shopee, người bán có 2 ngày để bấm Khiếu nại, tính từ lúc đơn hoàn được cập nhật giao thành công về shop. Hàng hoàn bị sai, thiếu hoặc bể vỡ thì Shopee cần cả hai video: lúc đóng gói và lúc mở hàng hoàn. Shop không phản hồi trong thời hạn thì Shopee hiểu là shop đồng ý.",
+      "than_bai": [
+        {
+          "loai": "p",
+          "chu": "Thùng hàng hoàn về, mở ra không phải món mình đã gửi. Lúc đó có hai thứ quyết định shop đòi lại được tiền hay không: **còn trong hạn khiếu nại** và **có đủ video**. Bài này gom lại đúng hai chuyện đó, theo hướng dẫn chính thức của Shopee mà tụi mình đọc lại ngày 27/12/2026."
+        },
+        {
+          "loai": "h2",
+          "chu": "Shop có bao lâu để khiếu nại"
+        },
+        {
+          "loai": "ul",
+          "muc": [
+            "**Shopee cho khách hoàn tiền ngay, không cần trả hàng:** 2 ngày kể từ khi Shopee thông báo quyết định.",
+            "**Khách trả hàng về:** 2 ngày kể từ khi đơn trả hàng được cập nhật giao thành công tới shop, hoặc sau ngày nhận hàng hoàn dự kiến nếu hàng không về.",
+            "**Đơn giao không thành công, hàng chuyển hoàn về:** 3 ngày nếu hàng hư hại hoặc không còn nguyên vẹn, 7 ngày nếu hàng thất lạc."
+          ]
+        },
+        {
+          "loai": "anh",
+          "anh": [
+            {
+              "src": "anh/bai-viet/khieu-nai-shopee-thoi-han.webp",
+              "alt": "Ba mốc thời hạn khiếu nại Shopee: 2 ngày với đơn trả hàng hoặc hoàn tiền ngay, 3 ngày với hàng chuyển hoàn bị hư hại, 7 ngày với hàng thất lạc",
+              "chu_thich": "Ba mốc thời hạn cần nhớ."
+            }
+          ]
+        },
+        {
+          "loai": "p",
+          "chu": "Chính sách của Shopee ghi là ngày lịch, nên thứ Bảy, Chủ nhật vẫn tính. Quá hạn mà shop chưa phản hồi thì Shopee hiểu là shop đồng ý với quyết định. Vì vậy hàng hoàn về ngày nào nên mở kiểm ngày đó, đừng dồn cuối tuần."
+        },
+        {
+          "loai": "h2",
+          "chu": "Trường hợp nào cần video nào"
+        },
+        {
+          "loai": "p",
+          "chu": "Shopee chia bằng chứng thành hai loại: video **đóng gói** lúc gửi đi và video **mở hàng hoàn** lúc nhận về."
+        },
+        {
+          "loai": "ul",
+          "muc": [
+            "**Khiếu nại quyết định hoàn tiền ngay:** bắt buộc có video đóng gói.",
+            "**Hàng hoàn bể vỡ, hư hỏng:** bắt buộc cả hai video.",
+            "**Hàng hoàn thiếu món, thiếu quà tặng, thiếu phụ kiện:** bắt buộc cả hai video.",
+            "**Hàng hoàn sai, bị tráo:** bắt buộc cả hai video.",
+            "**Hàng về nguyên vẹn nhưng shop không đồng ý với lý do trả hàng:** bắt buộc có video mở hàng hoàn.",
+            "**Không nhận được hàng hoàn:** không cần video."
+          ]
+        },
+        {
+          "loai": "anh",
+          "anh": [
+            {
+              "src": "anh/bai-viet/khieu-nai-shopee-can-video-nao.webp",
+              "alt": "Bảng sáu trường hợp khiếu nại Shopee và loại video bắt buộc: video đóng gói, video mở hàng hoàn",
+              "chu_thich": "Lưu hình này lại, dán ở bàn gói cho cả nhóm cùng nhớ."
+            }
+          ]
+        },
+        {
+          "loai": "p",
+          "chu": "Điểm dễ vấp là video đóng gói. Lúc hàng hoàn về mới nghĩ tới bằng chứng thì chỉ còn quay được một đầu. Đầu kia phải có sẵn từ hôm gói, mà hôm đó chưa ai biết đơn nào sẽ bị trả."
+        },
+        {
+          "loai": "h2",
+          "chu": "Video phải thấy những gì"
+        },
+        {
+          "loai": "p",
+          "chu": "Shopee yêu cầu cả hai video liền mạch, rõ ràng, không có dấu hiệu chỉnh sửa."
+        },
+        {
+          "loai": "p",
+          "chu": "**Video đóng gói** cần thấy:"
+        },
+        {
+          "loai": "ul",
+          "muc": [
+            "Mã đơn hàng, mã vận đơn hoặc mã QR của đơn.",
+            "Đúng sản phẩm, đủ số lượng, còn nguyên vẹn.",
+            "Cách đóng gói đúng quy định, nhất là với hàng dễ vỡ.",
+            "Hàng điện tử: sản phẩm chạy bình thường. Hàng có seal: seal còn nguyên."
+          ]
+        },
+        {
+          "loai": "p",
+          "chu": "**Video mở hàng hoàn** cần thấy:"
+        },
+        {
+          "loai": "ul",
+          "muc": [
+            "Mã của đơn hoàn trên kiện hàng.",
+            "Đủ 6 mặt của kiện và cả quá trình mở.",
+            "Rõ chỗ có vấn đề: sai hàng, thiếu hàng, thùng rỗng, hư hỏng hay đã qua sử dụng.",
+            "Hàng điện tử nghi bị lỗi: quay thêm lúc cắm thử."
+          ]
+        },
+        {
+          "loai": "p",
+          "chu": "Kiện hàng về mà rách, ướt, thủng thì lập thêm **biên bản đồng kiểm** với bưu tá, có chữ ký hai bên, trước khi nhận."
+        },
+        {
+          "loai": "h2",
+          "chu": "Các bước bấm khiếu nại trên Kênh Người Bán"
+        },
+        {
+          "loai": "ol",
+          "muc": [
+            "Vào Kênh Người Bán, mở trang **Trả hàng/Hoàn tiền/Hủy**.",
+            "Khách trả hàng: chọn **Đơn Trả hàng Hoàn tiền**. Shopee hoàn tiền ngay: chọn **Tất cả**, rồi bấm **Phản hồi quyết định hoàn tiền của Shopee**.",
+            "Chọn đơn cần khiếu nại, bấm **Khiếu nại**.",
+            "Chọn lý do, điền thông tin, đưa bằng chứng lên rồi bấm **Hoàn thành**.",
+            "Chờ kết quả. Shopee ghi thời gian xem xét là 3–5 ngày làm việc."
+          ]
+        },
+        {
+          "loai": "p",
+          "chu": "Video nặng quá không tải lên được thì đưa lên Google Drive hoặc YouTube, để chế độ công khai rồi gửi link. Hướng dẫn cho Shopee Mall nhắc mốc 30 MB. Trước khi để công khai, shop xem lại video có lộ tên, số điện thoại, địa chỉ của khách không; xong việc thì gỡ link xuống."
+        },
+        {
+          "loai": "h2",
+          "chu": "Có sẵn cả hai video mà không phải nhớ"
+        },
+        {
+          "loai": "p",
+          "chu": "Quay từng đơn bằng tay thì ngày đông đơn là bỏ. CoClipNha làm sẵn phần đó: đưa mã vận đơn qua webcam là máy tự quay, mã và giờ in thẳng lên hình, tên video đặt theo mã. Một video 5 phút khoảng 10 MB, nằm dưới mốc 30 MB ở trên."
+        },
+        {
+          "loai": "p",
+          "chu": "Khi hàng hoàn về, để nguyên băng keo, mang tới bàn gói rồi quét mã trên kiện và mở trước camera. Đơn khách bấm trả hàng về với **tem mã mới**, khác mã lúc gửi, nên video mở hàng mang tên mã mới. Đặt tờ giấy ghi mã đơn gốc vào khung hình, và chép hai video vào chung một thư mục đặt tên theo mã đơn là không sợ lạc nhau. Từng bước mở hàng có ở bài [hàng hoàn bị tráo](/bai-viet/hang-hoan/), cách tìm lại video có ở bài [tìm video trong 5 giây](/bai-viet/tim-video-5-giay/)."
+        },
+        {
+          "loai": "p",
+          "chu": "Có đủ video không có nghĩa là lần nào cũng thắng, vì quyết định cuối là của Shopee. Nhưng thiếu video ở những trường hợp Shopee ghi là bắt buộc thì gần như không có gì để xét."
+        },
+        {
+          "loai": "p",
+          "chu": "Chính sách sàn thay đổi thường xuyên. Trước khi khiếu nại đơn lớn, shop mở lại link nguồn cuối bài để xem bản mới nhất."
+        }
+      ],
+      "hoi_dap": [
+        {
+          "hoi": "Người bán Shopee có mấy ngày để khiếu nại hàng hoàn?",
+          "dap": "2 ngày, kể từ khi đơn trả hàng được cập nhật giao thành công tới shop hoặc sau ngày nhận hàng hoàn dự kiến. Đơn giao không thành công thì tính khác: 3 ngày nếu hàng hư hại, 7 ngày nếu hàng thất lạc."
+        },
+        {
+          "hoi": "Có video đóng gói nhưng không quay lúc mở hàng hoàn thì khiếu nại được không?",
+          "dap": "Hàng hoàn bị sai, thiếu hoặc bể vỡ thì Shopee ghi video mở hàng hoàn là bằng chứng bắt buộc, nên thiếu là rất khó. Riêng khi khiếu nại quyết định hoàn tiền ngay, Shopee chỉ cần video đóng gói."
+        },
+        {
+          "hoi": "Video khiếu nại nặng quá, không tải lên Shopee được thì làm sao?",
+          "dap": "Đưa video lên Google Drive hoặc YouTube, để chế độ công khai, rồi gửi link vào phần bằng chứng hoặc phần trao đổi thêm với Shopee."
+        }
+      ],
+      "nguon": [
+        {
+          "ten": "Hướng dẫn Người bán khiếu nại yêu cầu Trả hàng/Hoàn tiền — Shopee Uni, 03/11/2025",
+          "url": "https://banhang.shopee.vn/edu/article/3647"
+        },
+        {
+          "ten": "Mẹo cung cấp bằng chứng khiếu nại Trả hàng/Hoàn tiền — Shopee Uni, 02/06/2025",
+          "url": "https://banhang.shopee.vn/edu/article/25057"
+        },
+        {
+          "ten": "Chính sách Trả hàng và Hoàn tiền — Shopee, hiệu lực 06/11/2026",
+          "url": "https://help.shopee.vn/portal/4/article/77251"
+        },
+        {
+          "ten": "Chính sách Vận chuyển — Shopee, bản ngày 20/3/2026",
+          "url": "https://help.shopee.vn/portal/4/article/206477"
+        },
+        {
+          "ten": "Quy trình Trả hàng/Hoàn tiền cho Shopee Mall — Shopee Uni, 22/09/2025",
+          "url": "https://banhang.shopee.vn/edu/article/22227"
+        }
+      ],
+      "so_chu": 937
     }
   ]
 }
